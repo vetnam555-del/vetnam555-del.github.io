@@ -2,4 +2,4 @@
 :HL["/kim-seonil-portfolio/evidence/cover-newbalance-1.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-newbalance-2.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-newbalance-3.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"en","param":null,"prefetchHints":4160,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"newbalance","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"XbbgIfX8MaKK4O4h3Ta1H"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"en","param":null,"prefetchHints":4160,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"newbalance","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"Em7x-5bBeyR1CPqTZZHZY"}
