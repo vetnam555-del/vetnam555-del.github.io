@@ -1,3 +1,3 @@
 :HL["/kim-seonil-portfolio/_next/static/chunks/0huiouvb8q25l.css","style"]
 :HL["/kim-seonil-portfolio/profile-kim-seonil.webp?v=20260925","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"en","param":null,"prefetchHints":4160,"slots":{"children":{"name":"resume","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"IL220A_fOXsNy7ZK9Py5J"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"en","param":null,"prefetchHints":4160,"slots":{"children":{"name":"resume","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"-HxynIJIiMLc2KERDj98i"}
