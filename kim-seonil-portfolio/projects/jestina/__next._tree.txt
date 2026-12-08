@@ -1,5 +1,6 @@
-:HL["/kim-seonil-portfolio/_next/static/chunks/12svvbu9ikujb.css","style"]
+:HL["/kim-seonil-portfolio/_next/static/chunks/2v4t1ucp6_maj.css","style"]
+:HL["/kim-seonil-portfolio/_next/static/chunks/1upqk_a0z9pul.css","style"]
 :HL["/kim-seonil-portfolio/evidence/cover-jestina-1.webp?v=20261206b","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-jestina-2.webp?v=20261206b","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-jestina-3.webp?v=20261206b","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"jestina","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"8P-ct65FVEHh2G8nnzWN4"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"jestina","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"Z5hBPKkguD15qAzXDxwJ0"}
