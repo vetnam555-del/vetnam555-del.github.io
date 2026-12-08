@@ -1,6 +1,6 @@
 :HL["/kim-seonil-portfolio/_next/static/chunks/2v4t1ucp6_maj.css","style"]
-:HL["/kim-seonil-portfolio/_next/static/chunks/0tybls09dslou.css","style"]
+:HL["/kim-seonil-portfolio/_next/static/chunks/32qd8mg5lai17.css","style"]
 :HL["/kim-seonil-portfolio/evidence/cover-daekyo-1.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-daekyo-2.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-daekyo-3.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"daekyo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"1RXBI55QpJ3_JSM7eNTGo"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"daekyo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"SwHf4xj86BvlK6fIGBqc8"}
