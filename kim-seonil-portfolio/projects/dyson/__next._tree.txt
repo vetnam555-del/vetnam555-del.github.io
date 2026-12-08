@@ -1,6 +1,6 @@
 :HL["/kim-seonil-portfolio/_next/static/chunks/2v4t1ucp6_maj.css","style"]
-:HL["/kim-seonil-portfolio/_next/static/chunks/32qd8mg5lai17.css","style"]
+:HL["/kim-seonil-portfolio/_next/static/chunks/3xh3durvlxfvk.css","style"]
 :HL["/kim-seonil-portfolio/evidence/cover-dyson-1.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-dyson-2.webp","image"]
 :HL["/kim-seonil-portfolio/evidence/cover-dyson-3.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"dyson","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"SwHf4xj86BvlK6fIGBqc8"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"dyson","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"xMAGXEAKySs3nnlwd0esX"}
