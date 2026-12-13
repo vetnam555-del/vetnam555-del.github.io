@@ -1,3 +1,3 @@
 :HL["/kim-seonil-portfolio/_next/static/chunks/1-oz0idtoa51c.css","style"]
-:HL["/kim-seonil-portfolio/_next/static/chunks/35d2_sqo1cq9v.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"daekyo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"V4Z97Jz6Hnnp0P0gzcdcj"}
+:HL["/kim-seonil-portfolio/_next/static/chunks/245m5k8momymd.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"projects","param":null,"prefetchHints":4160,"slots":{"children":{"name":"slug","param":{"type":"d","key":"daekyo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"DCw6Vr_wfILawbYwbrEp3"}
