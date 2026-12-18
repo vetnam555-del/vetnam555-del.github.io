@@ -153,10 +153,17 @@ try{sid=sessionStorage.getItem("_ins");if(!sid){sid=Date.now().toString(36)+Math
 catch(e){sid="x"+Math.random().toString(36).slice(2,8)}
 /* 수신처 코드. 지원처마다 다른 주소(?r=xxxx)를 보내므로, 열린 코드가 곧 누가 봤는지다.
    IP 로 회사를 추정하는 방법과 달리 헛짚지 않는다 — 그 주소를 받은 곳은 한 곳뿐이기 때문이다.
-   첫 페이지에서만 주소에 붙어 있으므로 sessionStorage 에 넣어 방문 내내 들고 다닌다. */
-var R="";
+   첫 페이지에서만 주소에 붙어 있으므로 sessionStorage 에 넣어 방문 내내 들고 다닌다.
+   2026.12.18 주인 "코드 기억하게 바꾸기" — 같은 브라우저의 localStorage 에도 90일 남겨,
+   나중에 꼬리(?r=) 없는 주소로 다시 와도 같은 코드로 센다. 새 코드로 들어오면 새 코드로 바꾼다.
+   이름 · IP · 기기 지문은 여전히 모으지 않는다 — 남기는 것은 내가 보낸 4글자 코드와 날짜뿐이다. */
+var R="",LK="_ins_r_keep",TTL=7776e6;
 try{var m=location.search.match(/[?&]r=([A-Za-z0-9_-]{1,24})/);
-if(m){R=m[1];sessionStorage.setItem("_ins_r",R)}else{R=sessionStorage.getItem("_ins_r")||""}}catch(e){}
+if(m){R=m[1];sessionStorage.setItem("_ins_r",R);try{localStorage.setItem(LK,JSON.stringify({r:R,t:Date.now()}))}catch(e){}}
+else{R=sessionStorage.getItem("_ins_r")||"";
+if(!R){try{var o=JSON.parse(localStorage.getItem(LK)||"null");
+if(o&&typeof o.r==="string"&&/^[A-Za-z0-9_-]{1,24}$/.test(o.r)&&Date.now()-o.t<TTL){R=o.r;sessionStorage.setItem("_ins_r",R)}
+else if(o){localStorage.removeItem(LK)}}catch(e){}}}}catch(e){}
 function send(){if(!q.length)return;var b=JSON.stringify({s:S,sid:sid,r:R,tz:-new Date().getTimezoneOffset(),v:q});q=[];
 try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:"text/plain;charset=UTF-8"})))return}catch(e){}
 try{fetch(U,{method:"POST",body:b,mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=UTF-8"}})}catch(e){}}
