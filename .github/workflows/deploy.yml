@@ -1,0 +1,84 @@
+# 정적 페이지 배포. 완성된 묶음을 받아 그대로 내보낸다.
+# 묶음은 초안 릴리스로 들어오고, 배포가 끝나면 지운다. 이 저장소에는 페이지 파일을 커밋하지 않는다.
+name: deploy
+
+on:
+  repository_dispatch:
+    types: [deploy]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# 받기와 배포를 두 작업으로 나눈다. 한 작업 안에서 올린 직후 배포하면 묶음을 못 찾는 일이 있다.
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      artifact: ${{ steps.up.outputs.artifact-id }}
+    steps:
+      - name: Get the bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ github.event.client_payload.asset }}
+          SHA256: ${{ github.event.client_payload.sha256 }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$ASSET" =~ ^[0-9]+$ && "$SHA256" =~ ^[0-9a-f]{64}$ ]]; then echo "::error::bad payload"; exit 1; fi
+          curl -fsSL --retry 3 --retry-all-errors \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+            -o "$RUNNER_TEMP/bundle.tar.gz" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/assets/$ASSET"
+          echo "$SHA256  $RUNNER_TEMP/bundle.tar.gz" | sha256sum -c --status -
+          gzip -dc "$RUNNER_TEMP/bundle.tar.gz" > "$RUNNER_TEMP/artifact.tar"
+          echo "files: $(tar -tf "$RUNNER_TEMP/artifact.tar" | grep -vc '/$')"
+      - id: up
+        uses: actions/upload-artifact@v7
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  clean:
+    needs: [pack, deploy]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Remove the bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.pack.outputs.artifact }}
+          RELEASE: ${{ github.event.client_payload.release }}
+        run: |
+          set -euo pipefail
+          remove() {
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 -X DELETE \
+              -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1")
+            echo "$2 $code"
+            [ "$code" = 204 ] || [ "$code" = 404 ]
+          }
+          if [[ "$ARTIFACT" =~ ^[0-9]+$ ]]; then remove "actions/artifacts/$ARTIFACT" artifact; fi
+          if [[ "$RELEASE" =~ ^[0-9]+$ ]]; then remove "releases/$RELEASE" bundle; fi
